@@ -1,0 +1,4 @@
+# Support Spring Boot 2.x : auto-configuration via spring.factories.
+# Pour Spring Boot 3.x, voir META-INF/spring/...AutoConfiguration.imports.
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.boxtal.socle.spring.BoxtalSocleAutoConfiguration
