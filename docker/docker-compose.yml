@@ -1,0 +1,30 @@
+services:
+
+  catalog:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.catalog
+    ports:
+      - "8080:8080"
+
+  pricing:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.pricing
+    ports:
+      - "8081:8081"
+    environment:
+      CATALOG_URL: "http://catalog:8080"
+    depends_on:
+      - catalog
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import
+    ports:
+      - "8090:8080"
