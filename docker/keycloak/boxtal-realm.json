@@ -24,7 +24,10 @@
     {
       "username": "demo",
       "enabled": true,
+      "email": "demo@boxtal.it",
       "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Boxtal",
       "credentials": [
         {
           "type": "password",
