@@ -1,5 +1,5 @@
 # Catalog
-FROM openjdk:11-jre
+FROM openjdk:11.0.13-jre-bullseye
 
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
