@@ -49,9 +49,9 @@ plus rien à gérer.
 docker compose -f docker/docker-compose.yml up --build
 ```
 
-- catalogue : http://localhost:8080/api/v1/carriers
-- pricing : http://localhost:8081/api/v1/quotes (POST)
-- Keycloak (realm `boxtal`, utilisateur `demo` / `demo`) : http://localhost:8090
+- catalogue : http://localhost:28080/api/v1/carriers
+- pricing : http://localhost:28081/api/v1/quotes (POST)
+- Keycloak (realm `boxtal`, utilisateur `demo` / `demo`) : http://localhost:28090
 
 ## Starter (`commons-spring`)
 

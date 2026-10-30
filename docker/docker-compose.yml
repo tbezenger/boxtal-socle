@@ -5,16 +5,16 @@ services:
       context: ..
       dockerfile: docker/Dockerfile.catalog
     ports:
-      - "8080:8080"
+      - "28080:28080"
 
   pricing:
     build:
       context: ..
       dockerfile: docker/Dockerfile.pricing
     ports:
-      - "8081:8081"
+      - "28081:28081"
     environment:
-      CATALOG_URL: "http://catalog:8080"
+      CATALOG_URL: "http://catalog:28080"
     depends_on:
       - catalog
 
@@ -27,4 +27,4 @@ services:
     volumes:
       - ./keycloak:/opt/keycloak/data/import
     ports:
-      - "8090:8080"
+      - "28090:8080"
