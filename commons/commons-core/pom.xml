@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>com.boxtal.socle</groupId>
-        <artifactId>boxtal-socle</artifactId>
+        <artifactId>boxtal-bom-java11</artifactId>
         <version>1.4.0</version>
-        <relativePath>../../pom.xml</relativePath>
+        <relativePath>../../boxtal-bom-java11/pom.xml</relativePath>
     </parent>
 
     <artifactId>commons-core</artifactId>
