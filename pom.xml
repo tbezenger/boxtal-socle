@@ -23,6 +23,8 @@
         <module>boxtal-bom-java21</module>
         <module>boxtal-parent</module>
         <module>boxtal-bom-common</module>
+        <module>commons/compatibility/springboot3-compatibility</module>
+        <module>commons/compatibility/springboot2-compatibility</module>
     </modules>
 
 </project>

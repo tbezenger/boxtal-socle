@@ -62,12 +62,12 @@ Pour l'activer dans votre service :
 
 ```yaml
 boxtal:
-  soc:
+  socle:
     enabled: true
 ```
 
 | Propriété | Rôle |
 |---|---|
-| `boxtal.soc.enabled` | Active le starter |
+| `boxtal.socle.enabled` | Active le starter |
 | `boxtal.socle.catalog-base-url` | Adresse du catalogue |
 | `boxtal.socle.correlation-header` | En-tête de corrélation |

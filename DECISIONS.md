@@ -11,3 +11,7 @@ La première solution implique une duplication des plugins, la 3eme implique une
 
 T2 : Afin de laisser un minimum d'importance à la discipline des developpeurs, la solution identifiée est de créer un nouveau bom unquiement pour les librairies commons pour ne pas impacter les bom pouvant etre utilisés par les services.
 On y ajoute le maven-compiler-plugin ainsi que la propriété maven.compiler.release à 8 pour que le bytcode produit soit compatible java 8, ainsi que le maven-enforcer-plugin pour forcer des dépendances compatibles java 8.
+
+
+T3: La propriété boxtal.soc.enabled est erronée, celle attendue est boxtal.socle.enable, il est donc necessaire de mettre a jour cette propriété dans la documentation (readme.md) et dans les services.
+De plus, la configuration de spring auto-configuration n'est pas compatible avec springboot 3, il est necessaire d'ajouter le fichier org.springframework.boot.autoconfigure.AutoConfiguration.imports, on peut alors supprimer la configuration présente dans princing-service.

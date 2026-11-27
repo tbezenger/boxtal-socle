@@ -6,3 +6,7 @@ spring:
 
 server:
   port: 28080
+
+boxtal:
+  socle:
+    enabled: true

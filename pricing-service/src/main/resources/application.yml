@@ -6,7 +6,6 @@ server:
   port: 28081
 
 boxtal:
-  soc:
-    enabled: true
   socle:
+    enabled: true
     catalog-base-url: http://localhost:28080
