@@ -22,6 +22,7 @@
         <module>boxtal-bom-java8</module>
         <module>boxtal-bom-java21</module>
         <module>boxtal-parent</module>
+        <module>boxtal-bom-common</module>
     </modules>
 
 </project>

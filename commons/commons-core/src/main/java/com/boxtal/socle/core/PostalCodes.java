@@ -19,7 +19,7 @@ public final class PostalCodes {
      * @throws IllegalArgumentException si le code est absent ou invalide
      */
     public static String normalize(String codePostal) {
-        if (codePostal == null || codePostal.isBlank()) {
+        if (codePostal == null || codePostal.trim().isEmpty()) {
             throw new IllegalArgumentException("Code postal absent");
         }
         String normalized = codePostal.trim();
