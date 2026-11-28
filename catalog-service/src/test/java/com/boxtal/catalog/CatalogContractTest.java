@@ -23,8 +23,8 @@ class CatalogContractTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].code").value("CHRN"))
                 .andExpect(jsonPath("$[0].label").value("Chronopost"))
-                .andExpect(jsonPath("$[0].max_weight_kg").value(30))
-                .andExpect(jsonPath("$[0].delay_days").value(1))
+                .andExpect(jsonPath("$[0].maxWeightGrams").value(30000))
+                .andExpect(jsonPath("$[0].delayDays").value(1))
                 .andExpect(jsonPath("$[0].zone").value("FR-IDF"));
     }
 }

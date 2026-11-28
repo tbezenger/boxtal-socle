@@ -1,6 +1,7 @@
 package com.boxtal.socle.contract;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Objects;
@@ -8,23 +9,28 @@ import java.util.Objects;
 /**
  * Transporteur du catalogue, tel qu'échangé entre services.
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public final class Carrier {
 
     private final String code;
     private final String label;
     private final int maxWeightGrams;
     private final int delayDays;
+    private final String zone;
 
     @JsonCreator
     public Carrier(
             @JsonProperty("code") String code,
             @JsonProperty("label") String label,
             @JsonProperty("maxWeightGrams") int maxWeightGrams,
-            @JsonProperty("delayDays") int delayDays) {
+            @JsonProperty("delayDays") int delayDays,
+            @JsonProperty("zone") String zone
+    ) {
         this.code = Objects.requireNonNull(code, "code");
         this.label = Objects.requireNonNull(label, "label");
         this.maxWeightGrams = maxWeightGrams;
         this.delayDays = delayDays;
+        this.zone = zone;
     }
 
     public String getCode() {
@@ -42,6 +48,8 @@ public final class Carrier {
     public int getDelayDays() {
         return delayDays;
     }
+
+    public String getZone() { return  zone; }
 
     @Override
     public boolean equals(Object o) {

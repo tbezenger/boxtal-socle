@@ -1,5 +1,7 @@
 package com.boxtal.socle.spring;
 
+import com.boxtal.socle.contract.BoxtalObjectMapper;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -8,7 +10,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.boot.web.client.RestTemplateCustomizer;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Conditional;
 import org.springframework.web.client.RestTemplate;
 
 /**
@@ -38,5 +39,11 @@ public class BoxtalSocleAutoConfiguration {
                 .rootUri(properties.getCatalogBaseUrl())
                 .build();
         return new CatalogClient(rest);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean(name = "boxtalObjectMapper")
+    public ObjectMapper boxtalObjectMapper() {
+        return BoxtalObjectMapper.create();
     }
 }

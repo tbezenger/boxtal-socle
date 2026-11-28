@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Arrays;
@@ -31,7 +31,7 @@ class PricingApplicationTests {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private CatalogClient catalogClient;
 
     @Autowired
@@ -46,8 +46,8 @@ class PricingApplicationTests {
     @Test
     void calcule_un_devis_a_partir_du_catalogue() throws Exception {
         given(catalogClient.getCarriers()).willReturn(Arrays.asList(
-                new Carrier("CHRN", "Chronopost", 30000, 1),
-                new Carrier("UPST", "UPS", 70000, 2)));
+                new Carrier("CHRN", "Chronopost", 30000, 1, null),
+                new Carrier("UPST", "UPS", 70000, 2, null)));
 
         mockMvc.perform(post("/api/v1/quotes")
                         .contentType("application/json")
@@ -62,8 +62,8 @@ class PricingApplicationTests {
     @Test
     void choisit_le_transporteur_le_plus_rapide_qui_accepte_le_poids() {
         given(catalogClient.getCarriers()).willReturn(Arrays.asList(
-                new Carrier("UPST", "UPS", 70000, 2),
-                new Carrier("CHRN", "Chronopost", 30000, 1)));
+                new Carrier("UPST", "UPS", 70000, 2, null),
+                new Carrier("CHRN", "Chronopost", 30000, 1, null)));
 
         QuoteResponse response = quoteService.quote(
                 new QuoteRequest("75001", "59240", 5000));
@@ -74,7 +74,7 @@ class PricingApplicationTests {
     @Test
     void rejette_un_colis_trop_lourd_pour_tous_les_transporteurs() {
         given(catalogClient.getCarriers()).willReturn(Arrays.asList(
-                new Carrier("CHRN", "Chronopost", 30000, 1)));
+                new Carrier("CHRN", "Chronopost", 30000, 1, null)));
 
         assertThatThrownBy(() -> quoteService.quote(
                         new QuoteRequest("75001", "59240", 90000)))

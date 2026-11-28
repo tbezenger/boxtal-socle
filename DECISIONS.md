@@ -15,3 +15,6 @@ On y ajoute le maven-compiler-plugin ainsi que la propriété maven.compiler.rel
 
 T3: La propriété boxtal.soc.enabled est erronée, celle attendue est boxtal.socle.enable, il est donc necessaire de mettre a jour cette propriété dans la documentation (readme.md) et dans les services.
 De plus, la configuration de spring auto-configuration n'est pas compatible avec springboot 3, il est necessaire d'ajouter le fichier org.springframework.boot.autoconfigure.AutoConfiguration.imports, on peut alors supprimer la configuration présente dans princing-service.
+
+
+T4: Afin de dépendre uniquement du socle, on commence par définir l'objectMapper depuis le socle pour eviter qu'il soit modifié par la configuration des différents services. Un test unitaire est ajouté pour que le build ne passe pas si une evolution cassante et apportée et ainsi assurer la compatibilité avec la version précédente.

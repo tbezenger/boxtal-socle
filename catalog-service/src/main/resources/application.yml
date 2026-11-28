@@ -1,8 +1,6 @@
 spring:
   application:
     name: catalog-service
-  jackson:
-    property-naming-strategy: SNAKE_CASE
 
 server:
   port: 28080
