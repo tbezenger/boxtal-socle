@@ -4,6 +4,14 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.catalog
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+        reservations:
+          cpus: "0.5"
+          memory: 256M
     ports:
       - "28080:28080"
 
@@ -11,12 +19,21 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.pricing
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+        reservations:
+          cpus: "0.5"
+          memory: 256M
     ports:
       - "28081:28081"
     environment:
-      CATALOG_URL: "http://catalog:28080"
+      BOXTAL_SOCLE_CATALOG_BASE_URL: "http://catalog:28080"
     depends_on:
-      - catalog
+      catalog:
+        condition: service_healthy
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0.7
@@ -28,3 +45,12 @@ services:
       - ./keycloak:/opt/keycloak/data/import
     ports:
       - "28090:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+        reservations:
+          cpus: "0.5"
+          memory: 256M
+

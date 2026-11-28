@@ -18,3 +18,11 @@ De plus, la configuration de spring auto-configuration n'est pas compatible avec
 
 
 T4: Afin de dépendre uniquement du socle, on commence par définir l'objectMapper depuis le socle pour eviter qu'il soit modifié par la configuration des différents services. Un test unitaire est ajouté pour que le build ne passe pas si une evolution cassante et apportée et ainsi assurer la compatibilité avec la version précédente.
+
+
+T5: 
+- Correction de l'URL des healthCheck dans les dockerfiles
+- Correction du depends_on dans le docker-compose
+- Correction de la variable d'environnement CATALOG_URL dont le nom ne correspond pas a sa definition dans pricing-service, et de l'url pour utiliser le network du docker-compose
+- allocation de resources "par defaut" pour les conteneurs
+
