@@ -30,6 +30,10 @@
         </dependency>
         <dependency>
             <groupId>com.boxtal.socle</groupId>
+            <artifactId>commons-spring-security3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.boxtal.socle</groupId>
             <artifactId>commons-core</artifactId>
         </dependency>
         <dependency>
@@ -47,6 +51,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

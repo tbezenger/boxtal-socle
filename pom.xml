@@ -25,6 +25,8 @@
         <module>boxtal-bom-common</module>
         <module>commons/compatibility/springboot3-compatibility</module>
         <module>commons/compatibility/springboot2-compatibility</module>
+        <module>commons/commons-spring-security3</module>
+        <module>commons/commons-spring-security2</module>
     </modules>
 
 </project>

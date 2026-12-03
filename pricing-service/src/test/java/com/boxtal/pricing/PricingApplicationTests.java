@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -44,6 +45,24 @@ class PricingApplicationTests {
     }
 
     @Test
+    void ne_calcule_pas_de_devis_sans_token() throws Exception {
+        mockMvc.perform(post("/api/v1/quotes")
+                        .contentType("application/json")
+                        .content("{\"fromPostalCode\":\"75001\",\"toPostalCode\":\"59240\",\"weightGrams\":5000}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @WithMockUser(roles = "NOTREADER")
+    void ne_calcule_pas_de_devis_avec_token_sans_role_reader() throws Exception {
+        mockMvc.perform(post("/api/v1/quotes")
+                        .contentType("application/json")
+                        .content("{\"fromPostalCode\":\"75001\",\"toPostalCode\":\"59240\",\"weightGrams\":5000}"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "PRICING.READ")
     void calcule_un_devis_a_partir_du_catalogue() throws Exception {
         given(catalogClient.getCarriers()).willReturn(Arrays.asList(
                 new Carrier("CHRN", "Chronopost", 30000, 1, null),
@@ -77,7 +96,7 @@ class PricingApplicationTests {
                 new Carrier("CHRN", "Chronopost", 30000, 1, null)));
 
         assertThatThrownBy(() -> quoteService.quote(
-                        new QuoteRequest("75001", "59240", 90000)))
+                new QuoteRequest("75001", "59240", 90000)))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("Aucun transporteur");
     }

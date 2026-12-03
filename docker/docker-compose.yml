@@ -31,6 +31,7 @@ services:
       - "28081:28081"
     environment:
       BOXTAL_SOCLE_CATALOG_BASE_URL: "http://catalog:28080"
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK-SET-URI: http://keycloak:8080/realms/boxtal/protocol/openid-connect/certs
     depends_on:
       catalog:
         condition: service_healthy

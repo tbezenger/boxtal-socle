@@ -26,3 +26,8 @@ T5:
 - Correction de la variable d'environnement CATALOG_URL dont le nom ne correspond pas a sa definition dans pricing-service, et de l'url pour utiliser le network du docker-compose
 - allocation de resources "par defaut" pour les conteneurs
 
+T6: Pour continuer dans la logique précédente et rester dans un système uniforme tout en gardant la compatibilité spring-boot2 et springboot-3 malgré leurs incompatibilités, il a été décidé de faire deux nouveaux modules dédiés à spring security, l'un en spring-boot2, l'autre en spring-boot3.
+
+L'utilisateur de demo présent dans boxtal-realm.json ayant un role de lecture de pricing, il a été décidé d'ajouter un filtre sur le controlleur pour verifier la présence de cet role lors d'un appel à pricing.
+
+Un fichier PricingRequests.http a été rajouté afin de tester facilement les appels REST.

@@ -44,6 +44,16 @@
                 <artifactId>commons-spring</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.boxtal.socle</groupId>
+                <artifactId>commons-spring-security2</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.boxtal.socle</groupId>
+                <artifactId>commons-spring-security3</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

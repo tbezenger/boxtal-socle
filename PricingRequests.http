@@ -1,0 +1,26 @@
+### Récupérer le token Keycloak
+POST http://localhost:28090/realms/boxtal/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=pricing-api&username=demo&password=demo
+
+> {%
+    client.test("Token récupéré avec succès", function() {
+        client.assert(response.status === 200, "Erreur d'authentification : " + response.status);
+    });
+    client.global.set("auth_token", response.body.access_token);
+%}
+
+
+### Récuperation d'un devis
+POST http://localhost:28081/api/v1/quotes
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+    "fromPostalCode":"83210",
+    "toPostalCode":"83210",
+    "weightGrams":500
+}
+
+###
